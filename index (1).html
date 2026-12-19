@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carol songbook</title>
+<meta name="claude:search" content="A Christmas carol songbook with eleven public domain carols such as Silent Night, Joy to the World and Jingle Bells. A Chords switch shows guitar chords above the lyrics, with key transpose, text size, auto scroll and dark mode controls. Festive red and green look with hanging ornaments. Also called a lyrics and chords sheet or carol sing-along page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: cranberry banner with hanging baubles, song strand on the left, paper lyric sheet, floating control dock */
+--bg:#EEF5F9;--paper:#fff;--ink:#17262B;--muted:#5A6E76;--line:#D5E2E9;--red:#C2203A;--pine:#0D5640;--gold:#F2B52F;--chord:#B81C35;--hero:#C2203A;--wash:#FFF4D6;
+--display:"Mountains of Christmas",Georgia,serif;--body:"Fredoka",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1B18;--paper:#12302A;--ink:#EEF6F3;--muted:#9FBBB2;--line:#244940;--chord:#FF8FA0;--hero:#8F1228;--wash:#1F4238;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1B18;--paper:#12302A;--ink:#EEF6F3;--muted:#9FBBB2;--line:#244940;--chord:#FF8FA0;--hero:#8F1228;--wash:#1F4238;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--hero);color:#fff;padding-bottom:2.4rem}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;
+background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);
+background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;animation:snow 26s linear infinite}
+@keyframes snow{to{background-position:90px 90px,180px 200px}}
+.garland{display:block;width:100%;height:clamp(70px,10vw,112px);position:relative}
+.hero .wrap{position:relative;max-width:1080px;margin:0 auto;padding:.4rem 16px 0}
+.hero h1{font:700 clamp(2.6rem,8vw,5rem)/.95 var(--display);margin:0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:.9rem 0 0;max-width:34rem;font-size:1.1rem;color:#FFE9EC}
+</style>
+<header class="hero">
+<svg class="garland" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path d="M0,8 Q100,48 200,8 Q300,48 400,8 Q500,48 600,8 Q700,48 800,8 Q900,48 1000,8 Q1100,48 1200,8" fill="none" stroke="#0D5640" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#FFE9EC" stroke-width="2">
+<line x1="100" y1="28" x2="100" y2="52"/><line x1="300" y1="28" x2="300" y2="62"/><line x1="500" y1="28" x2="500" y2="52"/>
+<line x1="700" y1="28" x2="700" y2="68"/><line x1="900" y1="28" x2="900" y2="56"/><line x1="1100" y1="28" x2="1100" y2="64"/>
+</g>
+<g>
+<rect x="95" y="50" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="100" cy="70" r="16" fill="#F2B52F"/><circle cx="94" cy="64" r="4" fill="#fff" opacity=".55"/>
+<rect x="295" y="60" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="300" cy="80" r="16" fill="#0D5640"/><circle cx="294" cy="74" r="4" fill="#fff" opacity=".4"/>
+<rect x="495" y="50" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="500" cy="70" r="16" fill="#F4F8FA"/><circle cx="494" cy="64" r="4" fill="#fff" opacity=".9"/>
+<rect x="695" y="66" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="700" cy="86" r="16" fill="#F2B52F"/><circle cx="694" cy="80" r="4" fill="#fff" opacity=".55"/>
+<rect x="895" y="54" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="900" cy="74" r="16" fill="#0D5640"/><circle cx="894" cy="68" r="4" fill="#fff" opacity=".4"/>
+<rect x="1095" y="62" width="10" height="7" rx="2" fill="#B07F0F"/><circle cx="1100" cy="82" r="16" fill="#F4F8FA"/><circle cx="1094" cy="76" r="4" fill="#fff" opacity=".9"/>
+</g>
+</svg>
+<div class="wrap">
+<h1>The <em>Merry</em> Songbook</h1>
+<p>Eleven classic carols to sing together. Flip the Chords switch when the guitar comes out.</p>
+</div>
+</header>
+
+<style>
+.shell{display:grid;gap:1.4rem;max-width:1080px;margin:0 auto;padding:1.5rem 16px 150px}
+.songs{min-width:0}
+.songs label{display:block;font-weight:500;margin-bottom:.35rem}
+.songs input{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.55rem 1rem}
+.songs input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#list{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+#list.closed{display:none}
+#list li{flex:0 0 auto}
+.song{--b:var(--red);display:flex;align-items:center;gap:.6rem;padding:.4rem 1rem .4rem .4rem;border-radius:999px;background:var(--paper);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.song:hover{border-color:var(--gold)}
+.song:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.song[aria-current="true"]{border-color:var(--gold);background:var(--wash)}
+.song .num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--b);color:#fff;font-size:.9rem;font-weight:600;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.22)}
+#list li:nth-child(3n+2) .song{--b:var(--pine)}
+#list li:nth-child(3n+3) .song{--b:#C98F0B}
+.song small{color:var(--muted);font-weight:400;margin-left:.2rem}
+.none{color:var(--muted);padding:.4rem .2rem}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;box-sizing:border-box;margin-top:.7rem;font:inherit;font-weight:500;color:var(--ink);background:var(--paper);border:2px solid var(--gold);border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+.toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (min-width:860px){
+.shell{grid-template-columns:290px minmax(0,1fr);align-items:start}
+.songs{position:sticky;top:1rem;max-height:calc(100vh - 7rem);overflow-y:auto;padding:4px}
+#list,#list.closed{display:flex;flex-direction:column;flex-wrap:nowrap;margin-top:.9rem}
+.toggle{display:none}
+.song{white-space:normal}
+}
+</style>
+<main class="shell">
+<aside class="songs">
+<label for="q">Find a carol</label>
+<input id="q" type="search" placeholder="Title or a line you remember" autocomplete="off">
+<button id="songsToggle" class="toggle" aria-expanded="false" aria-controls="list"><span>Carol: <b class="cur"></b></span><span aria-hidden="true">&#9662;</span></button>
+<ol id="list" class="closed"></ol>
+</aside>
+<article class="sheet" id="sheet"></article>
+</main>
+
+<style>
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;scroll-margin-top:1rem}
+.stripe{height:12px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px)}
+.inner{padding:clamp(1rem,4vw,2.2rem)}
+.sheet h2{font:700 clamp(2.1rem,6vw,3.3rem)/1 var(--display);color:var(--chord);margin:0;text-wrap:balance}
+.credit{margin:.5rem 0 .7rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--wash);border-radius:999px;padding:.15rem .8rem;font-size:.9rem;margin:0 .4rem .4rem 0}
+.blk{margin-top:1.6rem}
+.blk h3{display:inline-block;margin:0 0 .6rem;background:var(--pine);color:#fff;font:700 1.15rem/1.3 var(--display);padding:.1rem .8rem;border-radius:8px}
+.blk.chorus{background:var(--wash);border-left:6px solid var(--gold);border-radius:6px 16px 16px 6px;padding:1rem 1.1rem 1.1rem}
+.ln{margin:0;font-size:var(--fs,1.25rem);line-height:1.4}
+.co{display:none}
+.chords-on .co{display:block}
+.cl{display:none;line-height:1}
+.chords-on .cl{display:block}
+.chords-on .pl{display:none}
+.seg{display:inline-flex;flex-direction:column;vertical-align:bottom;margin-bottom:.3em}
+.ch{font-size:.7em;font-weight:600;line-height:1.5;color:var(--chord);white-space:pre;padding-right:.4em;min-height:1.5em}
+.tx{white-space:pre;line-height:1.3}
+.wd{display:inline-block;white-space:nowrap;vertical-align:bottom}
+.foot{max-width:1080px;margin:0 auto;padding:0 16px 1rem;color:var(--muted);font-size:.9rem}
+</style>
+
+<style>
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;box-sizing:border-box;width:min(calc(100% - 24px),920px);
+background:var(--pine);color:#fff;border:2px solid var(--gold);border-radius:22px;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.dock button{font:inherit;font-weight:500;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:10px;min-width:2.4rem;height:2.4rem;padding:0 .6rem;cursor:pointer;display:inline-grid;place-items:center}
+.dock button:hover{background:rgba(255,255,255,.28)}
+.dock button:focus-visible,.dock input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grp{display:flex;align-items:center;gap:.4rem}
+.lbl{font-size:.85rem;color:#CFE8DF}
+.dock output{min-width:2.6rem;text-align:center;font-weight:600;font-size:1.1rem;color:var(--gold)}
+.dock .sw{display:inline-flex;align-items:center;gap:.6rem;background:none;padding:0;font-size:1.1rem;font-weight:600}
+.sw .track{width:48px;height:26px;border-radius:99px;background:rgba(255,255,255,.3);position:relative;transition:background .2s}
+.sw .thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"] .track{background:var(--gold)}
+.sw[aria-checked="true"] .thumb{transform:translateX(22px);background:var(--pine)}
+.dock input[type=range]{width:90px;accent-color:var(--gold)}
+.dock svg{width:18px;height:18px;fill:currentColor}
+.dim{opacity:.55}
+@media (max-width:640px){
+.dock{padding:.45rem .6rem;gap:.4rem .7rem;border-radius:18px}
+.dock button{height:2.2rem;min-width:2.2rem;padding:0 .5rem}
+.dock .sw{font-size:1rem;gap:.45rem;padding:0}
+.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dock input[type=range]{width:78px}
+.dock output{min-width:1.8rem}
+.grp{gap:.3rem}
+}
+</style>
+<p class="foot">Every carol here is traditional or in the public domain. Chords are simple guitar arrangements and may differ from other songbooks.</p>
+
+<nav class="dock" aria-label="Songbook controls">
+<button id="swChords" class="sw" role="switch" aria-checked="false"><span class="track"><span class="thumb"></span></span><span>Chords</span></button>
+<div class="grp" id="keyGrp"><span class="lbl">Key</span><button id="keyDn" aria-label="Lower the key">&minus;</button><output id="keyOut" aria-live="polite">G</output><button id="keyUp" aria-label="Raise the key">+</button><button id="keyRst" aria-label="Back to the original key" title="Back to the original key" hidden>&#8634;</button></div>
+<div class="grp"><span class="lbl">Text</span><button id="szDn" aria-label="Smaller text">A&minus;</button><button id="szUp" aria-label="Larger text">A+</button></div>
+<div class="grp"><button id="scrollBtn" aria-pressed="false" aria-label="Start auto scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="scrollIcon" d="M8 5v14l11-7z"/></svg></button><label class="lbl" for="spd">Scroll speed</label><input id="spd" type="range" min="1" max="8" value="3"></div>
+<button id="themeBtn" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12 3z"/></svg></button>
+</nav>
+
+<script>
+const SONGS=[
+{id:"silent-night",title:"Silent Night",credit:"Music by Franz Gruber, words by Joseph Mohr, 1818",key:"G",lyrics:`# Verse 1
+[G]Silent night, Holy night, [D]All is [D7]calm [G]all is bright
+[C]Round yon virgin [G]mother and child, [C]Holy infant so [G]tender and mild
+[D]Sleep in [D7]heavenly [G]pe[Em]ace, [G]sleep in [D]heavenly [G]peace.
+
+# Verse 2
+[G]Silent night, Holy night, [D]Shepherds [D7]quake at [G]the sight
+[C]Glories stream from [G]Heaven afar, [C]heavenly hosts sing [G]Hallelujah
+[D]Christ the [D7]Saviour is [G]bo[Em]rn, [G]Christ the [D]Saviour is [G]born.
+
+# Verse 3
+[G]Silent night, Holy night, [D]Son of [D7]God [G]love's pure light
+[C]Radiant beams from [G]thy holy face, [C]With the dawn of re[G]deeming grace
+[D]Jesus [D7]Lord at thy [G]bi[Em]rth, [G]Jesus [D]Lord at thy [G]birth.`},
+
+{id:"joy-to-the-world",title:"Joy to the World",credit:"Words by Isaac Watts, 1719",key:"G",lyrics:`# Verse 1
+[G]Joy to the world, the [D]Lord is [G]come!
+Let [C]earth [D]receive her [G]King;
+Let [G]every heart prepare Him room,
+And Heaven and nature sing,
+And [D]Heaven and nature sing,
+And [G]Heaven, and [C]Heaven, and [G]nat[D]ure [G]sing.
+
+# Verse 2
+[G]Joy to the earth, the [D]Savior [G]reigns!
+Let [C]men their [D]songs em[G]ploy;
+While [G]fields and floods, rocks, hills and plains
+Repeat the sounding joy,
+Re[D]peat the sounding joy,
+Re[G]peat, re[C]peat, the [G]soun[D]ding [G]joy.
+
+# Verse 3
+[G]No more let sins and [D]sorrows [G]grow,
+Nor [C]thorns in[D]fest the [G]ground
+He [G]comes to make His blessings flow
+Far as the curse is found,
+Far [D]as the curse is found,
+Far [G]as, far [C]as the [G]curse [D]is [G]found
+
+# Verse 4
+[G]He rules the world with [D]truth and [G]grace,
+And [C]makes the [D]nations [G]prove
+The [G]glories of His righteousness,
+And wonders of His love,
+And [D]wonders of His love,
+And [G]wonders, [C]wonders, [G]of [D]His [G]love.`},
+
+{id:"o-come-all-ye-faithful",title:"O Come, All Ye Faithful",credit:"Attributed to John Francis Wade, English words by Frederick Oakeley, 1841",key:"G",lyrics:`# Intro
+[C] [Am] [D/C] [G] [D/G]
+
+# Verse 1
+O [G]come, all ye [D]faithful,
+[G]Joyful and tri[D]umphant,
+O [Em]come ye, O [D]come ye to [A]Bethle[D]hem;
+[G]Come and be[C]hold [G]Him,
+[Em]Born the [C]King of [D]angels;
+
+# Chorus (after every verse)
+O [G]come, let us adore Him,
+O [G]come, let us [Em]adore [D]Him,
+O [C]come, let [Am]us a[D]dore [C]Him,
+[G]Chr[D]ist the [G]Lord.
+
+# Verse 3
+O [G]Sing, choirs of [D]angels,
+[G]Sing in exul[D]tation,
+[Em]Sing all ye [D]citizens of [A]Heaven a[D]bove,
+[G]Glory to [C]God, [G]all [Em]glory [C]in the [D]Highest;
+
+# Verse 4
+[G]Yea, Lord, we [D]greet Thee,
+[G]Born this happy [D]morning,
+[Em]Jesus, to [D]thee be all [A]glory [D]giv'n,
+[G]Word of the [C]Fa[G]ther, [Em]now in [C]flesh ap[D]pearing;`},
+
+{id:"angels-we-have-heard-on-high",title:"Angels We Have Heard on High",credit:"Traditional French carol, English words by James Chadwick, 1862",key:"D",lyrics:`# Verse 1
+[D]Angels we have [A7]heard on [D]high
+[D]Sweetly singing [A7]o'er the [D]plains
+[D]And the mountains [A7]in re[D]ply
+[D]Echoing their [A7]joyous [D]strains
+
+# Refrain (after every verse)
+[D]Glo-[Bm7]o-[Em]o-[A7]o-[D]o-[G]o-[A]ria
+[D]in [A]ex[D]cel[G]sis [D]De-[A]o
+[D]Glo-[Bm7]o-[Em]o-[A7]o-[D]o-[G]o-[A]ria
+[D]in [A]ex[D]cel[G]sis [D]De-[A]o[D]
+
+# Verse 2
+[D]Shepherds, why [A7]this jubi[D]lee?
+[D]Why your joyous [A7]strains pro[D]long?
+[D]What the gladsome [A7]tidings [D]be
+[D]Which inspire your [A7]heavenly [D]song?
+
+# Verse 3
+[D]Come to Bethle[A7]hem and [D]see
+[D]Him whose birth the [A7]angels [D]sing
+[D]Come, adore on [A7]bended [D]knee
+[D]Christ the Lord, the [A7]newborn [D]King`},
+
+{id:"hark-the-herald-angels-sing",title:"Hark! The Herald Angels Sing",credit:"Words by Charles Wesley, 1739, music by Felix Mendelssohn",key:"G",lyrics:`# Verse 1
+[G]Hark the herald angels [D]sing, "[G]Glory [C]to the [G]new [D]born [G]King
+Peace on earth and [Em]mercy [A7]mild, [D]God and sinners [A7]recon[D]ciled"
+[G]Joyful all ye [D7]nati[G]ons [D]rise, [G]join the triumph [D7]of [G]the [D]skies
+[C]With ange[G]lic [Am]host [E7]pro[Am]claim, "[D7]Christ is [G]born in Beth[D]le[G]hem"
+[C]Hark the her[G]ald [Am]ang[E7]els [Am]sing, "[D7]Glory [G]to the new [D7]born [G]King"
+
+# Verse 2
+[G]Christ, by highest heaven a[D]dored; [G]Christ the [C]ever[G]last[D]ing [G]Lord;
+Late in time be[Em]hold him [A7]come, [D]offspring of the [A7]virgin's [D]womb
+[G]Veiled in flesh, the [D7]God[G]head [D]see; [G]hail the incarnate [D7]De-[G]i-[D]ty
+[C]Pleased, as man, [G]with [Am]men [E7]to [Am]dwell, [D7]Jesus, [G]our Imma[D]nu[G]el
+[C]Hark the her[G]ald [Am]ang[E7]els [Am]sing, "[D7]Glory [G]to the new [D7]born [G]King"`},
+
+{id:"we-three-kings",title:"We Three Kings",credit:"Words and music by John Henry Hopkins Jr., 1857",key:"Am",lyrics:`# Intro
+[Am] [G] [F] [G] [C] [C] [F] [C]
+
+# Verse 1
+[Am]We three kings of [E]Orient [Am]are; [Am]bearing gifts we [E]traverse a[Am]far
+[C]field and [G/B]fountain, [Am]moor and [F]mountain, [Dm]following [E]yonder [Am]star.
+
+# Refrain (after every verse)
+[G]O-oh [C]star of wonder, [F]star of [C]light, star with royal [F]beauty [C]bright,
+[Am]westward [G]leading, [F]still pro[G]ceeding, [C]guide us to thy [F]perfect [C]light.
+
+# Verse 2
+[Am]Born a king on [E]Bethlehem's [Am]plain, [Am]gold I bring to [E]crown Him a[Am]gain,
+[C]King for[G/B]ever, ce[Am]asing [F]never, [Dm]over us [E]all to [Am]reign.
+
+# Verse 3
+[Am]Frankincense to [E]offer have [Am]I; [Am]incense owns a [E]Deity [Am]nigh;
+[C]prayer and [G/B]praising, [Am]voices [F]raising, wor[Dm]shipping [E]God on [Am]high`},
+
+{id:"away-in-a-manger",title:"Away in a Manger",credit:"Traditional, first published in the 1880s",key:"G",lyrics:`# Verse 1
+[G]Away in a [G7]manger, no [C]crib for a [G]bed,
+The [D]little Lord [D]Jesus, lay [C]down his sweet [G]head.
+The [G]stars in the [G7]bright sky, looked [C]down where he [G]lay
+The [D7]little Lord [G]Jesus, a[Am]sleep on [D7]the [G]hay.
+
+# Verse 2
+The [G]cattle are [G7]lowing, the [C]baby a[G]wakes;
+But [D]little Lord [D]Jesus, no [C]crying he [G]makes.
+I [G]love thee, Lord [G7]Jesus, look [C]down from the [G]sky,
+And [D7]stay by my [G]bedside, till [Am]morning [D7]is [G]nigh.
+
+# Verse 3
+Be [G]near me Lord [G7]Jesus, I [C]ask thee to [G]stay,
+Close [D]by me for[D]ever, and [C]love me I [G]pray.
+Bless [G]all the dear [G7]children, in [C]thy tender [G]care,
+And [D7]fit us for [G]heaven, to [Am]live with [D7]thee [G]there.`},
+
+{id:"the-first-noel",title:"The First Noel",credit:"Traditional English carol",key:"G",lyrics:`# Verse 1
+The [G]first No[D]el
+The [C]angels did [G]say
+Was to [C]certain poor
+[G/B]Shepherds in [C]fields as [D]they [G]lay:
+In [G]fields where [D]they
+Lay [C]keeping their [G]sheep
+On a [C]cold winter's [G/B]night that [C]was [D]so [G]deep.
+
+# Chorus (after every verse)
+No[G]el No[D]el, No[C]el No[G]el
+[C]Born is the [G/B]King of [C]Is[D]ra[G]el.
+
+# Verse 2
+They [G]looked [D]up
+And [C]saw a [G]star
+Shining [C]in the [G/B]east bey[C]ond [D]them [G]far:
+And [G]to the [D]earth
+It [C]gave great [G]light
+And [C]so it cont[G/B]inued [C]day [D]and [G]night.
+
+# Verse 3
+And [G]by the [D]light
+Of [C]that same [G]star
+Three [C]wise men [G/B]came from the [C]coun[D]try [G]far;
+To [G]seek for a [D]King
+Was [C]their in[G]tent,
+And to [C]follow the [G/B]star wher[C]ever [D]it [G]went.`},
+
+{id:"o-holy-night",title:"O Holy Night",credit:"Music by Adolphe Adam, 1847, English words by John Sullivan Dwight, 1855",key:"C",lyrics:`# Verse 1
+[C]O holy night, the [F]stars are brightly [C]shining;
+It is the night of the [G7]dear Savior's [C]birth!
+[C]Long lay the world in [F]sin and error [C]pining,
+Till He ap[Em]peared and the [B7]soul felt its [Em]worth.
+A [G7]thrill of [G]hope, the [C]weary world rejoices,
+For [G7]yonder [G]breaks a [C]new and glorious morn.
+
+# Chorus (after every verse)
+[Am]Fall on your [Em]knees, O [Dm]hear the angel [Am]voices!
+O [C]ni[G7]ght di[C]vine, [F]O [C]night [G7]when Christ was [C]born!
+O [G7]night di[C]vine, [F]O [C]night, [G7]O night di[C]vine!
+
+# Verse 2
+[C]Led by the light of [F]faith serenely [C]beaming,
+With glowing hearts by His [G7]cradle we [C]stand.
+[C]So led by light of a [F]star sweetly [C]gleaming,
+Here came the [Em]wise men from [B7]Orient [Em]land.
+The [G7]King of [G]kings lay [C]thus in lowly manger,
+In [G7]all our [G]trials [C]born to be our friend!`},
+
+{id:"we-wish-you-a-merry-christmas",title:"We Wish You a Merry Christmas",credit:"Traditional English carol",key:"C",lyrics:`We [C]wish you a Merry [F]Christmas, we [D]wish you a Merry [G]Christmas.
+We [E7]wish you a Merry [Am]Christmas and a [F]Happy [G]New [C]Year!
+Good [C]tidings we [G]bring to [Am]you and your [G]kin.
+Good [C]tidings for [Em]Christmas and a [F]Happy [G]New [C]Year!`},
+
+{id:"god-rest-ye-merry-gentlemen",title:"God Rest Ye Merry, Gentlemen",credit:"Traditional English carol",key:"Em",lyrics:`# Verse 1
+God [Em]rest you merry, gentlemen, let [C]nothing you dis[B7]may
+For [Em]Jesus Christ our Saviour was [C]born upon this [B7]day
+To [Am]save us all from [G]Satan's pow'r when [Em]we were gone a[D]stray
+
+# Chorus (after every verse)
+O [G]tidings of [B7]comfort and [Em]joy, comfort and [D]joy
+O [G]tidings of [B7]comfort and [Em]joy
+
+# Verse 2
+From [Em]God our heavenly Father a [C]blessed angel [B7]came
+And [Em]unto certain shepherds brought [C]tidings of the [B7]same
+How [Am]that in Bethle[G]hem was born the [Em]Son of God by [D]name`},
+
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SHARP=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FLAT=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const FLAT_MAJOR=[5,10,3,8,1], FLAT_MINOR=[2,7,0,5,10,3];
+const SIZES=[16,18,20,23,27,32,38];
+const store={get(k,d){try{const v=localStorage.getItem("songbook."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+set(k,v){try{localStorage.setItem("songbook."+k,JSON.stringify(v))}catch(e){}}};
+
+let chords=!!store.get("chords",false);
+let sizeIdx=Math.min(SIZES.length-1,Math.max(0,+store.get("size",innerWidth<500?1:2)));
+let speed=Math.min(8,Math.max(1,+store.get("speed",3)));
+let theme=store.get("theme",null);
+const shifts={};
+let cur=SONGS[0], userNav=false;
+
+function noteIdx(n){const m=/^([A-G])([#b]?)$/.exec(n);let i=SHARP.indexOf(m[1]);if(m[2]==="#")i++;if(m[2]==="b")i--;return(i+12)%12}
+function keyInfo(song,n){
+  if(!n)return{name:song.key,flats:false};
+  const minor=/m$/.test(song.key), idx=(((noteIdx(song.key.replace(/m$/,""))+n)%12)+12)%12;
+  const flats=(minor?FLAT_MINOR:FLAT_MAJOR).includes(idx);
+  return{name:(flats?FLAT:SHARP)[idx]+(minor?"m":""),flats};
+}
+function shiftChord(ch,n,flats){
+  if(!n)return ch;
+  return ch.split("/").map(p=>{
+    const m=/^([A-G][#b]?)(.*)$/.exec(p); if(!m)return p;
+    const i=(((noteIdx(m[1])+n)%12)+12)%12;
+    return(flats?FLAT:SHARP)[i]+m[2];
+  }).join("/");
+}
+function parse(text){
+  return text.trim().split(/\n\s*\n/).map(block=>{
+    const lines=block.split("\n"); let label="";
+    if(lines[0].startsWith("# "))label=lines.shift().slice(2);
+    return{label,lines};
+  });
+}
+function plainOf(raw){return raw.replace(/\[[^\]]+\]/g,"")}
+function lineHTML(raw,n,flats){
+  const segs=[]; let chord="";
+  for(const p of raw.split(/(\[[^\]]+\])/)){
+    if(!p)continue;
+    const m=/^\[(.+)\]$/.exec(p);
+    if(m){ if(chord)segs.push({chord,text:""}); chord=shiftChord(m[1],n,flats); }
+    else{ segs.push({chord,text:p}); chord=""; }
+  }
+  if(chord)segs.push({chord,text:""});
+  const units=[];
+  for(const s of segs){const toks=s.text.match(/\S+\s*|\s+/g)||[""];toks.forEach((t,i)=>units.push({chord:i===0?s.chord:"",text:t}))}
+  let cl="",grp="";
+  for(const u of units){
+    grp+=`<span class="seg"><span class="ch">${esc(u.chord)||"&nbsp;"}</span><span class="tx">${esc(u.text)||"&nbsp;"}</span></span>`;
+    if(u.text===""||/\s$/.test(u.text)){cl+=`<span class="wd">${grp}</span>`;grp=""}
+  }
+  if(grp)cl+=`<span class="wd">${grp}</span>`;
+  return `<p class="ln"><span class="pl">${esc(plainOf(raw))}</span><span class="cl">${cl}</span></p>`;
+}
+function renderSong(){
+  const s=cur, n=shifts[s.id]||0, k=keyInfo(s,n);
+  const secs=parse(s.lyrics).map(b=>{
+    const chorus=/chorus|refrain/i.test(b.label);
+    const co=b.lines.every(l=>!plainOf(l).trim());
+    return `<section class="blk${chorus?" chorus":""}${co?" co":""}">${b.label?`<h3>${esc(b.label)}</h3>`:""}${b.lines.map(l=>lineHTML(l,n,k.flats)).join("")}</section>`;
+  }).join("");
+  const keyText=n?`Key of ${k.name} (written in ${s.key}, ${n>0?"+":"&minus;"}${Math.abs(n)})`:`Key of ${s.key}`;
+  $("#sheet").innerHTML=`<div class="stripe"></div><div class="inner"><h2>${esc(s.title)}</h2><p class="credit">${esc(s.credit)}</p><span class="chip">${keyText}</span><span class="chip">${s.pd===false?"Chords only":"Public domain"}</span>${secs}</div>`;
+  document.title=s.title+" | Carol songbook";
+  updateDock();
+}
+function setList(open){$("#list").classList.toggle("closed",!open);$("#songsToggle").setAttribute("aria-expanded",String(open))}
+function renderList(){
+  const q=$("#q").value.trim().toLowerCase();
+  const hits=SONGS.map((s,i)=>({s,i})).filter(({s})=>!q||(s.title+" "+s.credit+" "+plainOf(s.lyrics)).toLowerCase().includes(q));
+  $("#list").innerHTML=hits.length?hits.map(({s,i})=>`<li><a class="song" href="#${s.id}"${s.id===cur.id?' aria-current="true"':""}><span class="num">${i+1}</span><span>${esc(s.title)}</span></a></li>`).join(""):`<li class="none">No carol matches that. Try fewer words.</li>`;
+  $("#songsToggle .cur").textContent=cur.title;
+}
+function load(){
+  const id=location.hash.slice(1);
+  cur=SONGS.find(s=>s.id===id)||SONGS[0];
+  stopScroll(); renderSong(); renderList();
+  if(userNav){userNav=false;$("#sheet").scrollIntoView({block:"start"})}
+}
+function applyChords(){
+  document.body.classList.toggle("chords-on",chords);
+  $("#swChords").setAttribute("aria-checked",String(chords));
+  $("#keyGrp").classList.toggle("dim",!chords);
+}
+function updateDock(){
+  const n=shifts[cur.id]||0;
+  $("#keyOut").textContent=keyInfo(cur,n).name;
+  $("#keyRst").hidden=!n;
+  document.documentElement.style.setProperty("--fs",SIZES[sizeIdx]+"px");
+  $("#szDn").disabled=sizeIdx===0; $("#szUp").disabled=sizeIdx===SIZES.length-1;
+}
+function setChords(v){chords=v;store.set("chords",v);applyChords()}
+function shiftKey(d){
+  const n=Math.max(-6,Math.min(6,(shifts[cur.id]||0)+d));
+  shifts[cur.id]=n; if(!chords)setChords(true); renderSong();
+}
+function effectiveTheme(){
+  return document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+}
+function paintTheme(){
+  const dark=effectiveTheme()==="dark";
+  $("#themeBtn").setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+  $("#themeIcon").setAttribute("d",dark?"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z":"M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12 3z");
+}
+
+/* auto scroll */
+let scrolling=false,lastT=0,posY=0;
+function tick(t){
+  if(!scrolling)return;
+  const dt=Math.min(.1,(t-lastT)/1000); lastT=t;
+  if(Math.abs(window.scrollY-posY)>3)posY=window.scrollY;
+  posY+=speed*14*dt; window.scrollTo(0,posY);
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){stopScroll();return}
+  requestAnimationFrame(tick);
+}
+function startScroll(){
+  scrolling=true;posY=window.scrollY;lastT=performance.now();
+  paintScroll();requestAnimationFrame(tick);
+}
+function stopScroll(){scrolling=false;paintScroll()}
+function paintScroll(){
+  $("#scrollBtn").setAttribute("aria-pressed",String(scrolling));
+  $("#scrollBtn").setAttribute("aria-label",scrolling?"Stop auto scroll":"Start auto scroll");
+  $("#scrollIcon").setAttribute("d",scrolling?"M6 5h4v14H6zM14 5h4v14h-4z":"M8 5v14l11-7z");
+}
+for(const ev of["wheel","touchstart"])addEventListener(ev,e=>{if(scrolling&&!e.target.closest(".dock"))stopScroll()},{passive:true});
+
+/* wiring */
+$("#swChords").addEventListener("click",()=>setChords(!chords));
+$("#keyDn").addEventListener("click",()=>shiftKey(-1));
+$("#keyUp").addEventListener("click",()=>shiftKey(1));
+$("#keyRst").addEventListener("click",()=>{shifts[cur.id]=0;renderSong()});
+$("#szDn").addEventListener("click",()=>{sizeIdx=Math.max(0,sizeIdx-1);store.set("size",sizeIdx);updateDock()});
+$("#szUp").addEventListener("click",()=>{sizeIdx=Math.min(SIZES.length-1,sizeIdx+1);store.set("size",sizeIdx);updateDock()});
+$("#spd").addEventListener("input",e=>{speed=+e.target.value;store.set("speed",speed)});
+$("#scrollBtn").addEventListener("click",()=>scrolling?stopScroll():startScroll());
+$("#themeBtn").addEventListener("click",()=>{
+  theme=effectiveTheme()==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=theme;store.set("theme",theme);paintTheme();
+});
+$("#q").addEventListener("input",()=>{setList(true);renderList()});
+$("#songsToggle").addEventListener("click",()=>setList($("#list").classList.contains("closed")));
+$("#q").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const a=$("#list .song");if(a){userNav=true;setList(false);location.hash=a.getAttribute("href").slice(1)}}
+});
+$("#list").addEventListener("click",e=>{if(e.target.closest(".song")){userNav=true;setList(false)}});
+addEventListener("hashchange",load);
+
+if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme;
+$("#spd").value=speed;
+applyChords();paintTheme();paintScroll();load();
+</script>
+</body>
+</html>
